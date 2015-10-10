@@ -1,6 +1,6 @@
-slua 版本: 0.8.6
+slua version: 0.8.6
 
-自行添加函数 到 LuaObject_overload.cs
+add the follow code to your LuaObject_overload.cs
 
 <pre><code>
 static public bool checkType(IntPtr l, int p, out UnityEngine.Transform[] pars)
