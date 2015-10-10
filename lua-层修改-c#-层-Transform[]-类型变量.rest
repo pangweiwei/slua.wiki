@@ -2,7 +2,7 @@ slua 版本: 0.8.6
 
 自行添加函数 到 LuaObject_overload.cs
 
-@
+
 static public bool checkType(IntPtr l, int p, out UnityEngine.Transform[] pars)
 {
     LuaDLL.luaL_checktype(l, p, LuaTypes.LUA_TTABLE);
@@ -16,4 +16,3 @@ static public bool checkType(IntPtr l, int p, out UnityEngine.Transform[] pars)
     }
     return true;
 }
-@
