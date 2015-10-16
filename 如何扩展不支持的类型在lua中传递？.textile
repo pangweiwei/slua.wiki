@@ -18,4 +18,4 @@ static public bool checkType(IntPtr l, int p, out UnityEngine.Transform[] pars)
 
 上面的代码用于从lua中获取以table方式传递的UnityEngine.Transform[], 默认情况下，所有UnityEngine.Object[]都会以table方式push到lua，但没有实现（主要是c#的泛型机制支持的不好，本来可以一个泛型函数搞定）特定的类型转换回来，需要我们自己添加这部分代码，保证在c#中可以正确识别。
 
-一般这种数组的传递，建议才用到小型数组中，如果是大型的数组，还是建议直接pushObject的方式，把它变成userdata在lua中访问，这种情况下，lua中拿到的不再是一个table，而是一个具有metatable的ud。
+一般这种数组的传递，建议才用到小型数组中，如果是大型的数组，建议直接使用List<T>，导出这个List<T>的方式来使用，这种情况下，lua中拿到的不再是一个table，而是一个具有metatable的ud，可以参考varobj例子。
