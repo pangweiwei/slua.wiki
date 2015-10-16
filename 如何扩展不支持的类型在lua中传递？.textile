@@ -1,0 +1,21 @@
+有的时候，我们需要在lua和c#中传递一些尚未支持的数据类型(以一种更lua风格的方式来传递，默认对数组的支持是采用ud，而不是table），比如UnityEngine.Transform[]，我们希望在lua中，以table的方式来访问他们，而在c#中，又希望变成数组，这样，我们需要添加一个checkType函数，专门针对特定类型做类型解释的转换，例如
+
+<pre><code>
+static public bool checkType(IntPtr l, int p, out UnityEngine.Transform[] pars)
+{
+    LuaDLL.luaL_checktype(l, p, LuaTypes.LUA_TTABLE);
+    int n = LuaDLL.lua_rawlen(l, p);
+    pars = new UnityEngine.Transform[n];
+    for (int k = 0; k < n; k++)
+    {
+        LuaDLL.lua_rawgeti(l, p, k + 1);
+        checkType(l, -1, out pars[k]);
+        LuaDLL.lua_pop(l, 1);
+    }
+    return true;
+}
+</code></pre>
+
+上面的代码用于从lua中获取以table方式传递的UnityEngine.Transform[], 默认情况下，所有UnityEngine.Object[]都会以table方式push到lua，但没有实现（主要是c#的泛型机制支持的不好，本来可以一个泛型函数搞定）特定的类型转换回来，需要我们自己添加这部分代码，保证在c#中可以正确识别。
+
+一般这种数组的传递，建议才用到小型数组中，如果是大型的数组，还是建议直接pushObject的方式，把它变成userdata在lua中访问，这种情况下，lua中拿到的不再是一个table，而是一个具有metatable的ud。
