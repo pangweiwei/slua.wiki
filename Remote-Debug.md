@@ -1,4 +1,4 @@
-ldb is powerful tool used for remote debug lua code shiped with slua 1.0 (you can find the source from here https://github.com/pangweiwei/sluadbg), ldb connect remote device via TCP protocol, It sends debug commands and receives output to debug your lua code on fly. You can add break point, watch local variants and print them, even step over/in code line to trace your lua code.
+ldb is powerful tool used for remote debug lua code released with slua 1.0 (you can find the source from here https://github.com/pangweiwei/sluadbg), ldb connect remote device via TCP protocol, It sends debug commands and receives output to debug your lua code on fly. You can add break point, watch local variants and print them, even step over/in code line to trace your lua code.
 
 A precompiled binary file is in slua/debugger directory, win subdir for Windows, mac subdir for MacOSX. It's a cmd-line tool that accept form of cmd-line as below:
 
