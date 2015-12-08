@@ -16,7 +16,7 @@ static public LuaFunctionExtension {
     static public object call(this LuaFunction self,int a1) {
         int error=LuaObject.pushTry(state.L);
         LuaObject.pushValue(state.L,a1);
-        if (innerCall(1, error))
+        if (self.innerCall(1, error))
         {
             return state.topObjects(error - 1);
         }
