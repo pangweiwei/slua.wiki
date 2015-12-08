@@ -12,6 +12,7 @@ public object call(params object[] args)
 同样还需要注意，上面提到的参数是object，如果是valuetype也会产生box/unbox的gc alloc，所以如果有valuetype的参数，最好针对实现对应版本的call函数，为了不修改slua原始代码，你可以做一个extension方法，例如
  
 static public LuaFunctionExtension {
+
     static public object call(this LuaFunction self,int a1) {
         int error=LuaObject.pushTry(state.L);
         LuaObject.pushValue(state.L,a1);
