@@ -1,1 +1,0 @@
-Latest version of sLua had deleted built-in debugger, you should embed "mobdebug" for debugger purpose with "zerobrane".
